@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopConnect - Digital Business Card</title>
+<meta name="description" content="Your Shop, One Tap Away.">
+<meta name="theme-color" content="#1558E8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShopConnect">
+<meta property="og:description" content="Your Shop, One Tap Away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1558E8; --blue-dark:#0B3FA0; --bg:#EDF3FF; --card:#fff;
+    --text:#14213D; --muted:#6B7A90; --border:#E3EAF6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--bg); color:var(--text);
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:14px 16px 26px}
+
+  /* Sticky Header */
+  .topbar{
+    position:sticky;top:12px;z-index:20;display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,.96);padding:12px 16px;border-radius:22px;
+    border:1px solid var(--border);box-shadow:0 8px 24px rgba(21,88,232,.10);
+  }
+  .logo{width:46px;height:46px;border-radius:13px;background:var(--blue);color:#fff;
+    display:grid;place-items:center;font-size:22px;font-weight:800;flex-shrink:0}
+  .topbar h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .topbar p{font-size:12.5px;color:var(--muted)}
+
+  .card{background:var(--card);border-radius:28px;border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(20,33,61,.07)}
+
+  /* Profile Card */
+  .profile{margin-top:16px;padding:26px 22px 22px;text-align:center}
+  .avatar{width:86px;height:86px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;
+    font-size:30px;font-weight:800;box-shadow:0 0 0 5px #EAF1FF,0 12px 24px rgba(21,88,232,.25)}
+  .avatar-img{width:86px;height:86px;margin:0 auto 14px;border-radius:50%;object-fit:cover;
+    box-shadow:0 0 0 5px #EAF1FF;display:block}
+  .badge{display:inline-block;background:#EAF1FF;color:var(--blue);font-size:11px;font-weight:800;
+    letter-spacing:.06em;padding:7px 12px;border-radius:999px}
+  .shop-name{font-size:26px;font-weight:800;margin:12px 0 4px;letter-spacing:-.02em}
+  .owner{font-size:14px;color:var(--muted)}
+  .owner strong{color:var(--text)}
+  .tagline{margin-top:16px;border:1.5px dashed #B9CFFF;border-radius:16px;padding:12px 14px;
+    color:#4B5B75;font-size:14px;line-height:1.55;background:#F8FBFF}
+
+  /* Big Buttons */
+  .actions{display:grid;gap:12px;margin-top:16px}
+  .btn{display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 18px;
+    border-radius:22px;text-decoration:none;transition:transform .15s ease}
+  .btn:active{transform:scale(.97)}
+  @media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+  .btn-icon{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center}
+  .btn-icon svg{width:24px;height:24px}
+  .btn-title{display:block;font-size:16px;font-weight:700;line-height:1.25}
+  .btn-sub{display:block;font-size:12.5px;margin-top:2px;opacity:.85}
+  .arrow{margin-left:auto;width:20px;height:20px;flex:0 0 20px;opacity:.65}
+  .btn-wa{background:var(--blue);color:#fff;box-shadow:0 12px 24px rgba(21,88,232,.28)}
+  .btn-wa .btn-icon{background:rgba(255,255,255,.18)}
+  .btn-insta{background:#fff;color:var(--text);border:1px solid var(--border);
+    box-shadow:0 6px 16px rgba(20,33,61,.06)}
+  .btn-insta .btn-icon{background:#FDECEF;color:#E1306C}
+  /* Google Review - sabse prominent button */
+  .btn-review{background:linear-gradient(135deg,#123B8F,var(--blue-dark));color:#fff;
+    min-height:74px;border:2px solid #FFC107;box-shadow:0 14px 28px rgba(11,63,160,.32)}
+  .btn-review .btn-icon{background:#FFC107;color:#1A1A1A}
+
+  /* Details Card */
+  .details{margin-top:16px;padding:6px 20px 10px}
+  .details h2{font-size:15px;font-weight:800;padding:14px 0 4px}
+  .row{display:flex;gap:14px;align-items:center;padding:13px 0;
+    border-top:1px solid #EEF2F8;text-decoration:none;color:var(--text)}
+  .detail-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+    background:#EAF1FF;color:var(--blue);display:grid;place-items:center}
+  .detail-icon svg{width:20px;height:20px}
+  .row small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--muted)}
+  .value{display:block;font-size:14.5px;font-weight:600;line-height:1.35;margin-top:1px}
+
+  .directions{margin-top:12px;justify-content:center;background:#fff;color:var(--blue);
+    border:1.5px solid #B9CFFF;font-weight:700;font-size:15px}
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+  .footer strong{color:var(--blue)}
+
+  .fade{opacity:0;animation:up .55s ease forwards}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="app" class="wrap"></main>
+
+<script>
+/* ============================================================
+   ★ SIRF YAHAN APNA DATA BADLO ★
+   - " " quotes ke andar apna576 data likho
+   - Jo button nahi chahiye use "" khali kar do, button gayab ho jayega
+============================================================ */
+const SHOP = {
+  name: "India Mart",
+  owner: "Yuvraj singh",
+  tagline: "Your style, our priority. Connect with us and explore our latest collection.",
+  logo: "",
+  phone: "+917000746388",
+  whatsapp: "917000746388",
+  whatsappMessage: "Hello, I found you through your card.",
+  instagram: "https://www.instagram.com/yuvrajsinghh006?bqrl=MXBsYng4bWZ2eWtqcQ==",
+  googleReview: "https://search.google.com/local/writereview?placeid=PLACE_ID",
+  address: "Main Market, Bhopal, Madhya Pradesh",
+  mapsLink: "",
+  hours: "10:00 AM - 9:00 PM (Mon - Sat)"
+};
+
+/* ---------- Icons (Inline SVG) ---------- */
+const ICON = {
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
+  insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37a4 4 0 1 1-7.914 1.174A4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  arrow: '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  nav: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>'
+};
+
+/* ---------- Page Render ---------- */
+const app = document.getElementById('app');
+const initials = n => n.trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+
+const waLink = SHOP.whatsapp
+  ? `https://wa.me/${SHOP.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(SHOP.whatsappMessage||'')}` : '';
+
+const mapsUrl = SHOP.mapsLink ||
+  (SHOP.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP.address)}` : '');
+
+document.title = `${SHOP.name} • ShopConnect`;
+
+const waBtn = waLink ? `
+  <a class="btn btn-wa fade" style="animation-delay:.15s" href="${waLink}" target="_blank" rel="noopener">
+    <span class="btn-icon">${ICON.whatsapp}</span>
+    <span><span class="btn-title">Chat on WhatsApp</span><span class="btn-sub">Message the shop directly</span></span>
+    ${ICON.arrow}
+  </a>` : '';
+
+const instaBtn = SHOP.instagram ? `
+  <a class="btn btn-insta fade" style="animation-delay:.22s" href="${SHOP.instagram}" target="_blank" rel="noopener">
+    <span class="btn-icon">${ICON.insta}</span>
+    <span><span class="btn-title">Follow us on Instagram</span><span class="btn-sub">Explore our latest updates and offers</span></span>
+    ${ICON.arrow}
+  </a>` : '';
+
+const reviewBtn = SHOP.googleReview ? `
+  <a class="btn btn-review fade" style="animation-delay:.29s" href="${SHOP.googleReview}" target="_blank" rel="noopener">
+    <span class="btn-icon">${ICON.star}</span>
+    <span><span class="btn-title">Rate us on Google</span><span class="btn-sub">Your review means a lot to us</span></span>
+    ${ICON.arrow}
+  </a>` : '';
+
+let details = '';
+if (SHOP.phone) details += `<a class="row" href="tel:${SHOP.phone}"><span class="detail-icon">${ICON.phone}</span><span><small>Call us</small><span class="value">${SHOP.phone}</span></span></a>`;
+if (SHOP.address) details += `<a class="row" href="${mapsUrl}" target="_blank" rel="noopener"><span class="detail-icon">${ICON.pin}</span><span><small>Visit us</small><span class="value">${SHOP.address}</span></span></a>`;
+if (SHOP.hours) details += `<div class="row"><span class="detail-icon">${ICON.clock}</span><span><small>Opening Hours</small><span class="value">${SHOP.hours}</span></span></div>`;
+
+app.innerHTML = `
+  <header class="topbar fade">
+    <div class="logo">S</div>
+    <div><h1>ShopConnect</h1><p>Your Shop, One Tap Away.</p></div>
+  </header>
+
+  <section class="card profile fade" style="animation-delay:.05s">
+    ${SHOP.logo
+      ? `<img class="avatar-img" src="${SHOP.logo}" alt="${SHOP.name} logo">`
+      : `<div class="avatar">${initials(SHOP.name)}</div>`}
+    <span class="badge">✓ VERIFIED BUSINESS</span>
+    <h2 class="shop-name">${SHOP.name}</h2>
+    ${SHOP.owner ? `<p class="owner">Owned &amp; Managed by <strong>${SHOP.owner}</strong></p>` : ''}
+    ${SHOP.tagline ? `<p class="tagline">"${SHOP.tagline}"</p>` : ''}
+  </section>
+
+  <div class="actions">${waBtn}${instaBtn}${reviewBtn}</div>
+
+  ${details ? `<section class="card details fade" style="animation-delay:.36s"><h2>Shop Details &amp; Contact</h2>${details}</section>` : ''}
+
+  ${mapsUrl ? `<a class="btn directions fade" style="animation-delay:.43s" href="${mapsUrl}" target="_blank" rel="noopener">${ICON.nav}<span>Get directions</span></a>` : ''}
+
+  <footer class="footer fade" style="animation-delay:.5s">Powered by <strong>ShopConnect</strong></footer>
+`;
+</script>
+</body>
+</html>
